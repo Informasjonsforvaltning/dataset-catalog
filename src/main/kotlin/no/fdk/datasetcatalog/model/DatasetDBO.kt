@@ -192,8 +192,6 @@ data class LocalizedStrings(val nb: String? = null, val nn: String? = null, val 
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class LocalizedStringLists(val nb: List<String>? = null, val nn: List<String>? = null, val en: List<String>? = null)
 
-data class User(val id: String, val name: String? = null, val email: String? = null)
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class UriWithLabel(val uri: String? = null, val prefLabel: LocalizedStrings? = null)

@@ -13,8 +13,8 @@ import org.apache.jena.vocabulary.RDF
 fun Model.addDatasetResource(dataset: DatasetDBO, seriesData: SeriesData, baseCatalogURI: String, publisherURI: String): Resource {
     val datasetURI =
         when {
-            dataset.originalUri.isValidURL() -> dataset.originalUri
-            dataset.uri.isValidURL() -> dataset.uri
+            dataset.originalUri.isValidURI() -> dataset.originalUri
+            dataset.uri.isValidURI() -> dataset.uri
             else -> "$baseCatalogURI/${dataset.catalogId}/datasets/${dataset.id}"
         }
     val datasetResource =

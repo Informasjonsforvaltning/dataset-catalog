@@ -28,7 +28,7 @@ private val logger = LoggerFactory.getLogger(RdfContractTest::class.java)
 
 @TestInstance(TestInstance.Lifecycle.PER_METHOD)
 @SpringBootTest(
-    properties = ["spring.profiles.active=contract-test"],
+    properties = ["spring.profiles.active=test"],
     webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT,
 )
 @ContextConfiguration(initializers = [ApiTestContext.Initializer::class])

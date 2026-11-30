@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @SpringBootTest(
-    properties = ["spring.profiles.active=contract-test"],
+    properties = ["spring.profiles.active=test"],
     webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT,
 )
 @ContextConfiguration(initializers = [ApiTestContext.Initializer::class])
