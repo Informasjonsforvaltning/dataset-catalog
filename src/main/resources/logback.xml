@@ -1,8 +1,4 @@
 <configuration>
-    <property resource="application.yml" />
-
-    <!-- use Spring default values -->
-    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
 
     <appender name="compact" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
@@ -33,8 +29,15 @@
         <appender-ref ref="json"/>
     </appender>
 
-    <root level="debug">
-        <appender-ref ref="${LOG_FORMAT:-json-async}" />
-    </root>
+    <logger name="no.fdk" level="${LOG_LEVEL:-INFO}" additivity="false">
+        <appender-ref ref="${LOG_FORMAT:-json-async}"/>
+    </logger>
 
+    <logger name="org.apache.jena.riot" level="error" additivity="false">
+        <appender-ref ref="${LOG_FORMAT:-json-async}"/>
+    </logger>
+
+    <root level="warn">
+        <appender-ref ref="${LOG_FORMAT:-json-async}"/>
+    </root>
 </configuration>

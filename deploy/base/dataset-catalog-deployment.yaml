@@ -52,11 +52,6 @@ spec:
                 secretKeyRef:
                   name: commonurl
                   key: ORGANIZATION_CATALOG_BASE_URI
-            - name: FDK_BASE_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: commonurl
-                  key: FDK_BASE_URI
             - name: FDK_REGISTRATION_BASE_URI
               valueFrom:
                 secretKeyRef:
@@ -77,26 +72,6 @@ spec:
                 secretKeyRef:
                   name: keycloak
                   key: KEYCLOAK_OIDC_JWKS
-            - name: RABBIT_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: rabbitmq
-                  key: RABBITMQ_USERNAME
-            - name: RABBIT_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: rabbitmq
-                  key: RABBITMQ_PASSWORD
-            - name: RABBIT_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: rabbitmq
-                  key: RABBITMQ_HOST
-            - name: SEARCH_FULLTEXT_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: commonurl
-                  key: FDK_FULLTEXT_SEARCH_BASE_URI
             - name: DATASET_CATALOG_URI
               valueFrom:
                 secretKeyRef:

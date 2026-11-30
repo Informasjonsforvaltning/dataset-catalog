@@ -14,8 +14,6 @@ import no.fdk.datasetcatalog.model.ReferenceDBO
 import no.fdk.datasetcatalog.model.RightsDBO
 import no.fdk.datasetcatalog.model.StandardDBO
 import no.fdk.datasetcatalog.model.UriWithLabel
-import no.fdk.datasetcatalog.utils.defaultLogger
-import no.fdk.datasetcatalog.utils.isValidURI
 import org.apache.jena.datatypes.xsd.XSDDatatype
 import org.apache.jena.rdf.model.Literal
 import org.apache.jena.rdf.model.Model
@@ -32,13 +30,15 @@ import org.apache.jena.vocabulary.RDF
 import org.apache.jena.vocabulary.RDFS
 import org.apache.jena.vocabulary.SKOS
 import org.apache.jena.vocabulary.VCARD4
+import org.slf4j.LoggerFactory
 import org.springframework.http.HttpStatus
 import org.springframework.web.client.HttpServerErrorException
 import java.io.StringWriter
 import java.lang.Exception
 import java.net.URI
-import java.net.URL
 import java.time.LocalDate
+
+private val logger = LoggerFactory.getLogger("no.fdk.datasetcatalog.rdf.RDFUtils")
 
 // -------- Helper functions --------
 
@@ -125,7 +125,7 @@ fun Resource.safeAddLinkedProperty(property: Property, value: String?): Resource
 
 fun Resource.safeAddURLs(property: Property, value: List<String?>?): Resource {
     value?.forEach {
-        if (it.isValidURL()) {
+        if (it.isValidURI()) {
             safeAddProperty(property, model.safeCreateLinkedResource(it))
         }
     }
@@ -270,7 +270,7 @@ fun Resource.addDistributionRights(rights: RightsDBO?): Resource {
     return this
 }
 
-private fun RightsDBO.hasContent(): Boolean = !type.isNullOrEmpty() || reuserGuidelines?.any { it.isValidURL() } == true
+private fun RightsDBO.hasContent(): Boolean = !type.isNullOrEmpty() || reuserGuidelines?.any { it.isValidURI() } == true
 
 private fun DistributionDBO.hasNonNullOrEmptyProperty(): Boolean = title?.run { listOf(nb, nn, en).any { !it.isNullOrEmpty() } } == true ||
     description?.run { listOf(nb, nn, en).any { !it.isNullOrEmpty() } } == true ||
@@ -389,10 +389,10 @@ fun Resource.addQualityAnnotationBody(text: String, lang: String) {
     )
 }
 
-private fun referenceTypeToProperty(referenceTypeURI: String?): Property? = if (referenceTypeURI.isValidURL()) {
+private fun referenceTypeToProperty(referenceTypeURI: String?): Property? = if (referenceTypeURI.isValidURI()) {
     ResourceFactory.createProperty(referenceTypeURI)
 } else {
-    defaultLogger.warn("Invalid reference type $referenceTypeURI")
+    logger.warn("Invalid reference type $referenceTypeURI")
     null
 }
 
@@ -491,7 +491,7 @@ fun Resource.addCosts(costs: Collection<Cost>?): Resource {
             costResource.addLiteral(CV.hasValue, model.createTypedLiteral(it))
         }
 
-        cost.currency?.takeIf { it.isValidURL() }?.let {
+        cost.currency?.takeIf { it.isValidURI() }?.let {
             costResource.safeAddLinkedProperty(CV.currency, it)
         }
 
@@ -526,7 +526,7 @@ fun jenaLangFromAcceptHeader(accept: String?): Lang = when {
 
 fun Resource.addDatasetType(datasetTypes: List<String>?): Resource {
     datasetTypes?.forEach { datasetType ->
-        if (datasetType.isValidURL()) {
+        if (datasetType.isValidURI()) {
             safeAddProperty(DCTerms.type, model.safeCreateLinkedResource(datasetType))
         } else {
             safeAddProperty(DCTerms.type, datasetType)
@@ -574,7 +574,10 @@ fun Model.safeCreateLinkedResource(value: String? = null): Resource? = if (!valu
 
 // -------- Utils --------
 
-fun String?.isValidURL(): Boolean = this != null && runCatching { URI(this).toURL() }.isSuccess
+fun String?.isValidURI(): Boolean = this != null &&
+    runCatching {
+        URI(this).let { it.isAbsolute && !it.isOpaque && !it.host.isNullOrEmpty() }
+    }.getOrDefault(false)
 
 enum class LinguisticSystem(val uri: String) {
     NOB("http://publications.europa.eu/resource/authority/language/NOB"),
