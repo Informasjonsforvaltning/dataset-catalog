@@ -7,6 +7,7 @@ import no.fdk.datasetcatalog.model.DatasetDBO
 import no.fdk.datasetcatalog.model.DistributionDBO
 import no.fdk.datasetcatalog.model.LocalizedStringLists
 import no.fdk.datasetcatalog.model.LocalizedStrings
+import no.fdk.datasetcatalog.model.LovdataLegislation
 import no.fdk.datasetcatalog.model.PeriodOfTimeDBO
 import no.fdk.datasetcatalog.model.QualityAnnotation
 import no.fdk.datasetcatalog.model.QualityAnnotationDBO
@@ -207,6 +208,23 @@ fun Resource.addApplicableLegislation(applicableLegislation: List<ApplicableLegi
                     .safeAddLocalizedString(DCTerms.title, it.title)
                     .safeAddLocalizedString(DCTerms.description, it.description)
                     .safeAddURLs(RDFS.seeAlso, it.references)
+                    .safeAddLinkedProperty(DCTerms.type, it.type),
+            )
+        }
+    }
+    return this
+}
+
+fun Resource.addApplicableLegislationFromLovdata(legislation: List<LovdataLegislation>?): Resource {
+    legislation?.forEach {
+        if (it.uri.isValidURI()) {
+            addProperty(
+                DCATAP.applicableLegislation,
+                model
+                    .safeCreateResource()
+                    .addProperty(RDF.type, ELI.LegalResource)
+                    .safeAddLocalizedString(DCTerms.title, it.title)
+                    .safeAddURLs(RDFS.seeAlso, listOf(it.uri))
                     .safeAddLinkedProperty(DCTerms.type, it.type),
             )
         }
