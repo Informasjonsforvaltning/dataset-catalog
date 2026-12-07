@@ -48,7 +48,7 @@ data class DatasetDTO(
     val spatial: List<String>? = null,
     val accessRight: String? = null,
     val applicableLegislation: List<ApplicableLegislation>? = null,
-    val applicableLegislationFromLovdata: List<LovdataLegislation>? = null,
+    val applicableLegislationFromReferenceData: List<LegalResourceReference>? = null,
     @Deprecated(LEGACY_QUALITY_ANNOTATION_MESSAGE)
     val accuracy: QualityAnnotationDBO? = null,
     @Deprecated(LEGACY_QUALITY_ANNOTATION_MESSAGE)
@@ -109,7 +109,7 @@ data class DatasetToCreate(
     val spatial: List<String>? = null,
     val accessRight: String? = null,
     val applicableLegislation: List<ApplicableLegislation>? = null,
-    val applicableLegislationFromLovdata: List<LovdataLegislation>? = null,
+    val applicableLegislationFromReferenceData: List<LegalResourceReference>? = null,
     @Deprecated(LEGACY_QUALITY_ANNOTATION_MESSAGE)
     val accuracy: QualityAnnotationDBO? = null,
     @Deprecated(LEGACY_QUALITY_ANNOTATION_MESSAGE)
@@ -217,7 +217,7 @@ data class Cost(
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class LovdataLegislation(val uri: String? = null, val title: LocalizedStrings? = null, val type: String? = null)
+data class LegalResourceReference(val uri: String? = null, val title: LocalizedStrings? = null, val type: String? = null)
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonIgnoreProperties(ignoreUnknown = true)

@@ -4,8 +4,8 @@ import no.fdk.datasetcatalog.model.ApplicableLegislation
 import no.fdk.datasetcatalog.model.Cost
 import no.fdk.datasetcatalog.model.DatasetDBO
 import no.fdk.datasetcatalog.model.DistributionDBO
+import no.fdk.datasetcatalog.model.LegalResourceReference
 import no.fdk.datasetcatalog.model.LocalizedStrings
-import no.fdk.datasetcatalog.model.LovdataLegislation
 import no.fdk.datasetcatalog.model.PeriodOfTimeDBO
 import no.fdk.datasetcatalog.model.QualityAnnotation
 import no.fdk.datasetcatalog.model.QualityAnnotationDBO
@@ -70,14 +70,14 @@ class RDFDatasetUtilsTest {
     }
 
     @Test
-    fun testApplicableLegislationFromLovdataIsCreated() {
+    fun testApplicableLegislationFromReferenceDataIsCreated() {
         val model = ModelFactory.createDefaultModel()
         val resource = model.createResource("http://my-dataset1")
         val uri = "https://lovdata.no/eli/lov/2005/06/17/62"
         val act = "https://data.norge.no/vocabulary/legal-resource-type#act"
 
-        resource.addApplicableLegislationFromLovdata(
-            listOf(LovdataLegislation(uri = uri, title = LocalizedStrings(nb = "Arbeidsmiljøloven"), type = act)),
+        resource.addApplicableLegislationFromReferenceData(
+            listOf(LegalResourceReference(uri = uri, title = LocalizedStrings(nb = "Arbeidsmiljøloven"), type = act)),
         )
 
         val legalResource = resource.getPropertyResourceValue(DCATAP.applicableLegislation)
@@ -90,26 +90,26 @@ class RDFDatasetUtilsTest {
     }
 
     @Test
-    fun testApplicableLegislationFromLovdataIsNotIncludedWithoutUri() {
+    fun testApplicableLegislationFromReferenceDataIsNotIncludedWithoutUri() {
         val model = ModelFactory.createDefaultModel()
         val resource = model.createResource("http://my-dataset1")
 
-        resource.addApplicableLegislationFromLovdata(
-            listOf(LovdataLegislation(title = LocalizedStrings(nb = "Arbeidsmiljøloven"))),
+        resource.addApplicableLegislationFromReferenceData(
+            listOf(LegalResourceReference(title = LocalizedStrings(nb = "Arbeidsmiljøloven"))),
         )
 
         assertFalse { resource.hasProperty(DCATAP.applicableLegislation) }
     }
 
     @Test
-    fun testApplicableLegislationIsMergedWithLovdata() {
+    fun testApplicableLegislationIsMergedWithReferenceData() {
         val model = ModelFactory.createDefaultModel()
         val resource = model.createResource("http://my-dataset1")
 
         resource
             .addApplicableLegislation(listOf(ApplicableLegislation(title = LocalizedStrings(nb = "Manuell"))))
-            .addApplicableLegislationFromLovdata(
-                listOf(LovdataLegislation(uri = "https://lovdata.no/eli/lov/2005/06/17/62")),
+            .addApplicableLegislationFromReferenceData(
+                listOf(LegalResourceReference(uri = "https://lovdata.no/eli/lov/2005/06/17/62")),
             )
 
         assertEquals(2, resource.listProperties(DCATAP.applicableLegislation).toList().size)

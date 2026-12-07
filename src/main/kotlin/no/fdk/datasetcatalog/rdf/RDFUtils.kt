@@ -5,9 +5,9 @@ import no.fdk.datasetcatalog.model.ContactPoint
 import no.fdk.datasetcatalog.model.Cost
 import no.fdk.datasetcatalog.model.DatasetDBO
 import no.fdk.datasetcatalog.model.DistributionDBO
+import no.fdk.datasetcatalog.model.LegalResourceReference
 import no.fdk.datasetcatalog.model.LocalizedStringLists
 import no.fdk.datasetcatalog.model.LocalizedStrings
-import no.fdk.datasetcatalog.model.LovdataLegislation
 import no.fdk.datasetcatalog.model.PeriodOfTimeDBO
 import no.fdk.datasetcatalog.model.QualityAnnotation
 import no.fdk.datasetcatalog.model.QualityAnnotationDBO
@@ -215,7 +215,7 @@ fun Resource.addApplicableLegislation(applicableLegislation: List<ApplicableLegi
     return this
 }
 
-fun Resource.addApplicableLegislationFromLovdata(legislation: List<LovdataLegislation>?): Resource {
+fun Resource.addApplicableLegislationFromReferenceData(legislation: List<LegalResourceReference>?): Resource {
     legislation?.forEach {
         if (it.uri.isValidURI()) {
             addProperty(
