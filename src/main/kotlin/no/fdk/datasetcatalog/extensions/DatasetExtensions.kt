@@ -28,6 +28,7 @@ fun DatasetDBO.addCreateValues(toCreate: DatasetToCreate) = copy(
     spatial = toCreate.spatial,
     accessRight = toCreate.accessRight,
     applicableLegislation = toCreate.applicableLegislation,
+    applicableLegislationFromReferenceData = toCreate.applicableLegislationFromReferenceData,
     accuracy = toCreate.accuracy,
     completeness = toCreate.completeness,
     currentness = toCreate.currentness,
