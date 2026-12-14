@@ -40,6 +40,13 @@ class DQV {
     }
 }
 
+class DQVNO {
+    companion object {
+        const val URI = "https://data.norge.no/vocabulary/dqvno#"
+        val isAuthoritative: Resource = ResourceFactory.createResource("${URI}isAuthoritative")
+    }
+}
+
 class PROV {
     companion object {
         const val URI = "http://www.w3.org/ns/prov#"
@@ -47,6 +54,7 @@ class PROV {
 
         val agent: Property = ResourceFactory.createProperty("${URI}agent")
         val qualifiedAttribution: Property = ResourceFactory.createProperty("${URI}qualifiedAttribution")
+        val wasGeneratedBy: Property = ResourceFactory.createProperty("${URI}wasGeneratedBy")
     }
 }
 

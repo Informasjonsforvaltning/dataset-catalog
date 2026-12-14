@@ -2,6 +2,7 @@ package no.fdk.datasetcatalog.model
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateDeserializer
@@ -62,7 +63,10 @@ data class DatasetDTO(
     val qualityAnnotations: List<QualityAnnotation>? = null,
     val references: List<ReferenceDBO>? = null,
     val relatedResources: List<UriWithLabel>? = null,
-    val provenance: String? = null,
+    val wasGeneratedBy: List<String>? = null,
+    @get:JsonProperty("isAuthoritative")
+    @param:JsonProperty("isAuthoritative")
+    val isAuthoritative: Boolean? = null,
     val frequency: String? = null,
     val conformsTo: List<StandardDBO>? = null,
     val informationModelsFromOtherSources: List<UriWithLabel>? = null,
@@ -123,7 +127,10 @@ data class DatasetToCreate(
     val qualityAnnotations: List<QualityAnnotation>? = null,
     val references: List<ReferenceDBO>? = null,
     val relatedResources: List<UriWithLabel>? = null,
-    val provenance: String? = null,
+    val wasGeneratedBy: List<String>? = null,
+    @get:JsonProperty("isAuthoritative")
+    @param:JsonProperty("isAuthoritative")
+    val isAuthoritative: Boolean? = null,
     val frequency: String? = null,
     val conformsTo: List<StandardDBO>? = null,
     val informationModelsFromOtherSources: List<UriWithLabel>? = null,

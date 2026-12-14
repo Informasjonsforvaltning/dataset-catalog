@@ -382,6 +382,11 @@ fun Resource.addQualityAnnotations(qualityAnnotations: List<QualityAnnotation>?)
     return this
 }
 
+fun Resource.addAuthoritative(isAuthoritative: Boolean?): Resource {
+    if (isAuthoritative == true) addProperty(DQV.hasQualityAnnotation, DQVNO.isAuthoritative)
+    return this
+}
+
 fun Resource.addQualityAnnotationBody(body: LocalizedStrings?): Resource {
     body?.nb?.let { nb ->
         addQualityAnnotationBody(nb, LinguisticSystem.NOB.uri)

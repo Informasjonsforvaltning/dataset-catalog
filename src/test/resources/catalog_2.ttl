@@ -50,7 +50,8 @@
         dct:issued                      "2012-01-01"^^xsd:date ;
         dct:language                    <http://publications.europa.eu/resource/authority/language/ENG> , <http://publications.europa.eu/resource/authority/language/NOR> ;
         dct:modified                    "2016-09-21"^^xsd:date ;
-        dct:provenance                  <http://data.brreg.no/datakatalog/provenance/vedtak> ;
+        prov:wasGeneratedBy             <https://data.norge.no/vocabulary/provenance-activity-type#administrative-decision> ;
+        dqv:hasQualityAnnotation        <https://data.norge.no/vocabulary/dqvno#isAuthoritative> ;
         dct:references                  <http://referenced/dataset/resolved> ;
         dct:hasPart                     <http://has-part.no> ;
         dct:relation                    <http://uri-2> , <http://uri-1> ;

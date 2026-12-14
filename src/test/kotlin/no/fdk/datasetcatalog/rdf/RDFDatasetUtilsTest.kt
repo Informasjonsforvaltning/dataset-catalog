@@ -673,6 +673,45 @@ class RDFDatasetUtilsTest {
     }
 
     @Test
+    fun wasGeneratedByEmitsOneLinkedResourcePerValidUri() {
+        val model = ModelFactory.createDefaultModel()
+        val resource = model.createResource("http://my-dataset-provenance")
+
+        resource.safeAddURLs(
+            PROV.wasGeneratedBy,
+            listOf(
+                "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user",
+                "not a uri",
+                "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation",
+            ),
+        )
+
+        assertEquals(
+            setOf(
+                "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user",
+                "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation",
+            ),
+            resource.listProperties(PROV.wasGeneratedBy).toList().map { it.`object`.asResource().uri }.toSet(),
+        )
+    }
+
+    @Test
+    fun authoritativeIsSerializedAsQualityAnnotation() {
+        val model = ModelFactory.createDefaultModel()
+        val resource = model.createResource("http://my-dataset-authoritative").addAuthoritative(true)
+
+        assertTrue { resource.hasProperty(DQV.hasQualityAnnotation, DQVNO.isAuthoritative) }
+    }
+
+    @Test
+    fun notAuthoritativeAddsNoQualityAnnotation() {
+        val model = ModelFactory.createDefaultModel()
+        val resource = model.createResource("http://my-dataset-authoritative").addAuthoritative(false).addAuthoritative(null)
+
+        assertFalse { resource.hasProperty(DQV.hasQualityAnnotation) }
+    }
+
+    @Test
     fun qualityAnnotationIsSerializedAccordingToDqvApNo() {
         val model = ModelFactory.createDefaultModel()
         val resource = model.createResource("http://my-dataset-quality")
